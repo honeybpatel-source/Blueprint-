@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blueprint by Honey</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --linen:      #F2EAD8;
+    --linen-dark: #E6DBС5;
+    --tan:        #C9A97A;
+    --grey:       #E8E6DF;
+    --grey-mid:   #BEBAB0;
+    --mustard:    #E8A800;
+    --mustard-lt: #F5CC55;
+    --brown:      #A0623A;
+    --forest:     #1E3D2F;
+    --teal:       #2D6B55;
+    --ink:        #1C1C1A;
+    --charcoal:   #2E2E2B;
+    --white:      #FDFCF8;
+    --muted:      #7A7568;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--linen);
+    color: var(--ink);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--forest);
+    padding: 1.4rem 2.5rem 0;
+    position: sticky; top: 0; z-index: 100;
+  }
+
+  .header-top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 1.2rem;
+    flex-wrap: wrap; gap: 0.8rem;
+  }
+
+  .brand {
+    display: flex; flex-direction: column; gap: 0.15rem;
+  }
+
+  .brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.75rem; font-weight: 300;
+    letter-spacing: 0.12em; color: var(--white);
+    line-height: 1;
+  }
+  .brand-name span { color: var(--mustard); font-style: italic; }
+
+  .brand-sub {
+    font-size: 0.54rem; letter-spacing: 0.24em;
+    text-transform: uppercase; color: var(--tan);
+  }
+
+  /* ── NAV TABS ── */
+  .nav-tabs {
+    display: flex; gap: 0;
+  }
+
+  .nav-tab {
+    padding: 0.65rem 1.6rem;
+    background: transparent; border: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--tan);
+    cursor: pointer; transition: all 0.2s;
+    border-bottom: 2px solid transparent;
+    position: relative; bottom: -1px;
+  }
+  .nav-tab:hover { color: var(--white); }
+  .nav-tab.active {
+    color: var(--mustard);
+    border-bottom-color: var(--mustard);
+    background: rgba(255,255,255,0.04);
+  }
+
+  /* ── PAGE CONTENT ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── SHARED CONTROLS ── */
+  .page-controls {
+    padding: 1.1rem 2.5rem;
+    display: flex; gap: 0.8rem;
+    align-items: center; flex-wrap: wrap;
+    background: var(--white);
+    border-bottom: 1px solid var(--grey);
+  }
+
+  .search-wrap { flex: 1; min-width: 180px; position: relative; }
+  .search-wrap input {
+    width: 100%; background: var(--linen);
+    border: 1px solid var(--tan);
+    padding: 0.5rem 0.9rem 0.5rem 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; color: var(--ink);
+    outline: none; transition: border-color 0.2s;
+  }
+  .search-wrap input:focus { border-color: var(--mustard); }
+  .search-icon { position: absolute; left: 0.65rem; top: 50%; transform: translateY(-50%); color: var(--tan); font-size: 0.8rem; }
+
+  .filter-pills { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+  .pill {
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--tan);
+    background: transparent;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--charcoal);
+    cursor: pointer; transition: all 0.18s; white-space: nowrap;
+  }
+  .pill:hover { background: var(--tan); color: var(--white); border-color: var(--tan); }
+  .pill.active { background: var(--mustard); border-color: var(--mustard); color: var(--forest); font-weight: 500; }
+
+  .action-btn-primary {
+    padding: 0.5rem 1.2rem; background: var(--forest); border: none;
+    font-family: 'DM Mono', monospace; font-size: 0.63rem;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--white); cursor: pointer; transition: background 0.2s; white-space: nowrap;
+  }
+  .action-btn-primary:hover { background: var(--teal); }
+
+  .count-bar {
+    padding: 0.6rem 2.5rem; font-size: 0.57rem;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--muted); border-bottom: 1px solid var(--grey);
+    background: var(--white);
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+
+  /* ── MOVES GRID ── */
+  .moves-grid {
+    padding: 1.8rem 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1.3rem;
+  }
+
+  .move-card {
+    background: var(--white);
+    border: 1px solid var(--grey);
+    border-top: 3px solid var(--tan);
+    padding: 1.3rem;
+    position: relative;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    animation: fadeUp 0.28s ease both;
+  }
+  .move-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--tan);
+    border-top-color: var(--mustard);
+    box-shadow: 0 8px 28px rgba(30,61,47,0.1);
+  }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+  .move-card-muscle {
+    font-size: 0.52rem; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--teal);
+    margin-bottom: 0.35rem;
+  }
+
+  .move-card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 400;
+    color: var(--charcoal); line-height: 1.2; margin-bottom: 0.85rem;
+  }
+
+  .move-card-description {
+    font-size: 0.7rem; line-height: 1.65;
+    color: var(--muted); font-style: italic;
+    border-top: 1px solid var(--grey); padding-top: 0.8rem;
+  }
+
+  .teacher-cues { border-top: 1px solid var(--grey); padding-top: 0.85rem; display: flex; flex-direction: column; gap: 0.65rem; }
+  .cue-row { display: flex; gap: 0.6rem; align-items: flex-start; }
+  .cue-dot { flex-shrink: 0; width: 6px; height: 6px; border-radius: 50%; margin-top: 0.36rem; }
+  .cue-dot.setup    { background: var(--teal); }
+  .cue-dot.movement { background: var(--mustard); }
+  .cue-dot.refine   { background: var(--brown); }
+  .cue-inner { display: flex; flex-direction: column; gap: 0.1rem; }
+  .cue-label { font-size: 0.5rem; letter-spacing: 0.18em; text-transform: uppercase; }
+  .cue-label.setup    { color: var(--teal); }
+  .cue-label.movement { color: var(--mustard); }
+  .cue-label.refine   { color: var(--brown); }
+  .cue-text { font-size: 0.69rem; line-height: 1.58; color: var(--muted); font-style: italic; }
+
+  .card-edit-actions { position: absolute; top: 0.8rem; right: 0.8rem; display: flex; gap: 0.3rem; opacity: 0; transition: opacity 0.2s; }
+  .move-card:hover .card-edit-actions { opacity: 1; }
+  .cedit-btn { width: 24px; height: 24px; border: 1px solid var(--grey); background: var(--white); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.68rem; color: var(--tan); transition: all 0.15s; }
+  .cedit-btn:hover { background: var(--mustard); color: var(--forest); border-color: var(--mustard); }
+  .cedit-btn.del:hover { background: #c0392b; color: var(--white); border-color: #c0392b; }
+
+  /* ── CLASS LOG PAGE ── */
+  .class-page-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--grey);
+    padding: 1.5rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  }
+
+  .feedback-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.55rem 1.2rem;
+    background: var(--mustard);
+    border: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.63rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--forest);
+    font-weight: 500; cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .feedback-link:hover { background: var(--mustard-lt); }
+  .feedback-link .icon { font-size: 0.9rem; }
+
+  .class-page-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 300;
+    color: var(--charcoal); letter-spacing: 0.05em;
+  }
+
+  .class-list {
+    padding: 2rem 2.5rem;
+    display: flex; flex-direction: column; gap: 1.2rem;
+    max-width: 900px;
+  }
+
+  .class-entry {
+    background: var(--white);
+    border: 1px solid var(--grey);
+    border-left: 4px solid var(--teal);
+    overflow: hidden;
+    animation: fadeUp 0.28s ease both;
+    transition: box-shadow 0.2s;
+  }
+  .class-entry:hover { box-shadow: 0 6px 20px rgba(30,61,47,0.08); }
+
+  .class-entry-header {
+    padding: 1.1rem 1.4rem;
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 1rem; flex-wrap: wrap;
+    cursor: pointer;
+    background: var(--white);
+    transition: background 0.15s;
+  }
+  .class-entry-header:hover { background: #FAFAF7; }
+
+  .class-entry-meta { display: flex; flex-direction: column; gap: 0.3rem; }
+
+  .class-date {
+    font-size: 0.58rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--teal);
+  }
+
+  .class-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 400;
+    color: var(--charcoal); line-height: 1.2;
+  }
+
+  .class-meta-row {
+    display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-top: 0.2rem;
+  }
+
+  .class-spotify {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-size: 0.6rem; letter-spacing: 0.08em;
+    color: var(--teal); text-decoration: none;
+    border: 1px solid var(--grey);
+    padding: 0.2rem 0.55rem;
+    transition: all 0.15s;
+  }
+  .class-spotify:hover { background: var(--teal); color: var(--white); border-color: var(--teal); }
+  .class-spotify .spot-icon { font-size: 0.75rem; }
+
+  .class-toggle-btn {
+    background: none; border: none; cursor: pointer;
+    font-size: 0.7rem; color: var(--tan);
+    padding: 0.2rem 0.4rem;
+    transition: color 0.15s;
+    flex-shrink: 0;
+  }
+  .class-toggle-btn:hover { color: var(--mustard); }
+
+  .class-entry-body {
+    display: none;
+    padding: 0 1.4rem 1.3rem;
+    border-top: 1px solid var(--grey);
+  }
+  .class-entry-body.open { display: block; }
+
+  .choreo-label {
+    font-size: 0.52rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--tan);
+    margin-bottom: 0.6rem; margin-top: 1rem;
+  }
+
+  .choreo-notes {
+    font-size: 0.72rem; line-height: 1.7;
+    color: var(--charcoal);
+    white-space: pre-wrap;
+    background: var(--linen);
+    padding: 0.9rem 1rem;
+    border-left: 2px solid var(--mustard);
+  }
+
+  .class-entry-actions {
+    display: flex; gap: 0.5rem; margin-top: 1rem;
+  }
+
+  .entry-action-btn {
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--grey);
+    background: transparent;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    cursor: pointer; transition: all 0.15s;
+  }
+  .entry-action-btn:hover { border-color: var(--tan); color: var(--charcoal); }
+  .entry-action-btn.danger:hover { border-color: #c0392b; color: #c0392b; }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    grid-column: 1/-1;
+    text-align: center; padding: 5rem 2rem; color: var(--tan);
+  }
+  .empty-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+  .empty-state p { font-size: 0.72rem; letter-spacing: 0.1em; }
+
+  /* ── MODAL ── */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0;
+    background: rgba(28,28,26,0.55); z-index: 200;
+    align-items: center; justify-content: center;
+    backdrop-filter: blur(2px);
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    background: var(--linen);
+    border: 1px solid var(--tan);
+    border-top: 3px solid var(--mustard);
+    padding: 2rem 2.2rem;
+    width: 92%; max-width: 520px;
+    max-height: 92vh; overflow-y: auto;
+    animation: slideIn 0.22s ease;
+  }
+  @keyframes slideIn { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem; font-weight: 300;
+    color: var(--charcoal); margin-bottom: 1.3rem;
+  }
+
+  .field { margin-bottom: 1rem; }
+  .field label {
+    display: block; font-size: 0.54rem;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--tan); margin-bottom: 0.3rem;
+  }
+  .field input, .field select, .field textarea {
+    width: 100%; background: var(--white);
+    border: 1px solid var(--tan);
+    padding: 0.5rem 0.8rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.73rem; color: var(--ink);
+    outline: none; transition: border-color 0.2s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--mustard); }
+  .field textarea { resize: vertical; min-height: 90px; line-height: 1.55; }
+  .field-hint { font-size: 0.54rem; color: var(--tan); margin-top: 0.25rem; font-style: italic; }
+
+  .modal-section {
+    font-size: 0.54rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--teal);
+    margin: 1.3rem 0 0.9rem;
+    border-top: 1px solid var(--grey); padding-top: 0.9rem;
+  }
+
+  .modal-actions { display: flex; gap: 0.7rem; margin-top: 1.3rem; justify-content: flex-end; }
+
+  .btn-cancel {
+    padding: 0.5rem 1rem; border: 1px solid var(--tan);
+    background: transparent; font-family: 'DM Mono', monospace;
+    font-size: 0.63rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--charcoal); cursor: pointer;
+  }
+  .btn-save {
+    padding: 0.5rem 1.3rem; background: var(--forest); border: none;
+    font-family: 'DM Mono', monospace; font-size: 0.63rem;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--white); cursor: pointer; transition: background 0.2s;
+  }
+  .btn-save:hover { background: var(--teal); }
+
+  @media(max-width: 640px) {
+    header { padding: 1rem 1rem 0; }
+    .page-controls, .class-page-header, .class-list, .moves-grid, .count-bar { padding-left: 1rem; padding-right: 1rem; }
+    .moves-grid { padding-top: 1rem; }
+    .modal { padding: 1.5rem 1.2rem; }
+  }
+
+  /* ── PASSWORD LOCK ── */
+  .lock-screen {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    min-height: 60vh; padding: 3rem 2rem;
+  }
+  .lock-card {
+    background: var(--white);
+    border: 1px solid var(--grey);
+    border-top: 3px solid var(--mustard);
+    padding: 2.8rem 3rem;
+    width: 100%; max-width: 360px;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(30,61,47,0.1);
+  }
+  .lock-icon { font-size: 2rem; margin-bottom: 1.2rem; }
+  .lock-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 300;
+    color: var(--charcoal); margin-bottom: 0.3rem;
+  }
+  .lock-sub {
+    font-size: 0.56rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--tan); margin-bottom: 1.8rem;
+  }
+  .lock-input-wrap { position: relative; margin-bottom: 1rem; }
+  .lock-input {
+    width: 100%; background: var(--linen);
+    border: 1px solid var(--tan);
+    padding: 0.7rem 2.8rem 0.7rem 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.95rem; color: var(--ink);
+    letter-spacing: 0.18em; text-align: center;
+    outline: none; transition: border-color 0.2s;
+  }
+  .lock-input:focus { border-color: var(--mustard); }
+  .lock-toggle {
+    position: absolute; right: 0.8rem; top: 50%;
+    transform: translateY(-50%);
+    background: none; border: none; cursor: pointer;
+    font-size: 0.9rem; color: var(--tan); transition: color 0.15s;
+  }
+  .lock-toggle:hover { color: var(--forest); }
+  .lock-btn {
+    width: 100%; padding: 0.7rem;
+    background: var(--forest); border: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--white);
+    cursor: pointer; transition: background 0.2s; margin-bottom: 0.6rem;
+  }
+  .lock-btn:hover { background: var(--teal); }
+  .lock-error {
+    font-size: 0.6rem; color: #c0392b;
+    letter-spacing: 0.08em; min-height: 1rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-name">Blue<span>print</span></div>
+      <div class="brand-sub">by Honey · Movement Library</div>
+    </div>
+  </div>
+  <nav class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('student')">Student</button>
+    <button class="nav-tab" onclick="switchTab('instructor')">Instructor</button>
+    <button class="nav-tab" onclick="switchTab('class')">Class</button>
+  </nav>
+</header>
+
+<!-- ══════════ STUDENT PAGE ══════════ -->
+<div class="page active" id="page-student">
+  <div class="page-controls">
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="student-search" placeholder="search moves..." oninput="renderMoves('student')">
+    </div>
+    <div class="filter-pills" id="student-pills"></div>
+  </div>
+  <div class="count-bar" id="student-count"></div>
+  <div class="moves-grid" id="student-grid"></div>
+</div>
+
+<!-- ══════════ INSTRUCTOR PAGE ══════════ -->
+<div class="page" id="page-instructor">
+  <!-- LOCK SCREEN -->
+  <div class="lock-screen" id="instructor-lock">
+    <div class="lock-card">
+      <div class="lock-icon">🔒</div>
+      <div class="lock-title">Instructor Access</div>
+      <div class="lock-sub">Blueprint by Honey</div>
+      <div class="lock-input-wrap">
+        <input class="lock-input" type="password" id="lock-password" placeholder="••••••" onkeydown="if(event.key==='Enter') checkPassword()">
+        <button class="lock-toggle" onclick="togglePasswordVisibility()" id="lock-eye">👁</button>
+      </div>
+      <button class="lock-btn" onclick="checkPassword()">Unlock</button>
+      <div class="lock-error" id="lock-error"></div>
+    </div>
+  </div>
+  <!-- INSTRUCTOR CONTENT (hidden until unlocked) -->
+  <div id="instructor-content" style="display:none;">
+    <div class="page-controls">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="instructor-search" placeholder="search moves..." oninput="renderMoves('instructor')">
+      </div>
+      <div class="filter-pills" id="instructor-pills"></div>
+      <button class="action-btn-primary" onclick="openMoveModal()">+ Add Move</button>
+    </div>
+    <div class="count-bar" id="instructor-count"></div>
+    <div class="moves-grid" id="instructor-grid"></div>
+  </div>
+</div>
+
+<!-- ══════════ CLASS PAGE ══════════ -->
+<div class="page" id="page-class">
+  <div class="class-page-header">
+    <div class="class-page-title">Class Log</div>
+    <a class="feedback-link" href="https://forms.gle/yKRZC8BGVajGfBHj8" target="_blank" rel="noopener">
+      <span class="icon">✦</span> Provide Feedback
+    </a>
+  </div>
+  <div style="padding: 1.2rem 2.5rem 0; display:flex; justify-content:flex-end;">
+    <button class="action-btn-primary" onclick="openClassModal()">+ Add Class</button>
+  </div>
+  <div class="class-list" id="class-list"></div>
+</div>
+
+<!-- MOVE MODAL -->
+<div class="modal-backdrop" id="move-modal" onclick="handleModalClick(event,'move-modal')">
+  <div class="modal">
+    <div class="modal-title" id="move-modal-title">Add Move</div>
+    <div class="field">
+      <label>Move Name</label>
+      <input type="text" id="f-name" placeholder="e.g. Arm Circles">
+    </div>
+    <div class="field">
+      <label>Muscle Group</label>
+      <select id="f-muscle">
+        <option value="">— select —</option>
+        <option>Triceps</option><option>Biceps</option><option>Shoulders</option>
+        <option>Chest</option><option>Back</option><option>Core / Abs</option>
+        <option>Obliques</option><option>Glutes</option><option>Hamstrings</option>
+        <option>Quads</option><option>Inner Thighs</option><option>Hip Flexors</option>
+        <option>Full Body</option><option>Combo</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Description <span style="font-style:italic;text-transform:none;letter-spacing:0;">(Student view)</span></label>
+      <textarea id="f-description" placeholder="Plain-language description for students…"></textarea>
+    </div>
+    <div class="modal-section">Teacher Cues</div>
+    <div class="field">
+      <label>Setup</label>
+      <textarea id="f-setup" placeholder="Starting position, alignment, neutral spine…"></textarea>
+    </div>
+    <div class="field">
+      <label>Movement</label>
+      <textarea id="f-movement" placeholder="Action, breath pattern, tempo…"></textarea>
+    </div>
+    <div class="field">
+      <label>Refine</label>
+      <textarea id="f-refine" placeholder="Common mistakes, corrections, deeper cues…"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeMoveModal()">Cancel</button>
+      <button class="btn-save" onclick="saveMove()">Save Move</button>
+    </div>
+  </div>
+</div>
+
+<!-- CLASS MODAL -->
+<div class="modal-backdrop" id="class-modal" onclick="handleModalClick(event,'class-modal')">
+  <div class="modal">
+    <div class="modal-title" id="class-modal-title">Add Class</div>
+    <div class="field">
+      <label>Date</label>
+      <input type="date" id="c-date">
+    </div>
+    <div class="field">
+      <label>Class Name</label>
+      <select id="c-name">
+        <option value="">— select —</option>
+        <option>Mat Pilates</option>
+        <option>Mat Pilates HIIT Fusion</option>
+        <option>Core Express</option>
+        <option>Sculpt</option>
+        <option>Yoga Sculpt</option>
+        <option>Full Body Burn</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Playlist (Spotify URL)</label>
+      <input type="url" id="c-spotify" placeholder="https://open.spotify.com/playlist/...">
+    </div>
+    <div class="field">
+      <label>Choreography Notes</label>
+      <textarea id="c-choreo" style="min-height:140px;" placeholder="Warm-up: Cat cow x8, glute bridge x12&#10;Block 1: Hundred, Roll Up, Single Leg Stretch...&#10;Cool down: Supine twist, child's pose"></textarea>
+      <div class="field-hint">Structure freely — blocks, timings, transitions, notes to self.</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeClassModal()">Cancel</button>
+      <button class="btn-save" onclick="saveClass()">Save Class</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── STORAGE KEYS ──
+const MOVES_KEY   = 'blueprint_moves_v1';
+const CLASSES_KEY = 'blueprint_classes_v1';
+
+// ── DEFAULT MOVES ──
+const DEFAULT_MOVES = [
+  { id:1, name:'Arm Circles', muscle:'Shoulders', description:'Stand tall and trace slow, controlled circles with both arms — forward and back. Feel the shoulder joint open as you move with your breath.', setup:'Arms long by your sides, shoulders melted down away from ears. Feet hip-width, powerhouse lightly engaged.', movement:'Inhale to circle arms forward and up overhead. Exhale to open wide and circle back down. Reverse direction. Keep ribs closed throughout.', refine:'If ribs flare on the lift, shorten the range. Think of drawing circles on the ceiling — not slashing through space.' },
+  { id:2, name:'Tricep Kickbacks', muscle:'Triceps', description:'Hinge forward and extend your arm straight back, isolating the back of the upper arm. Control the return — no swinging.', setup:'Hinge forward 45° from the hip, not the waist. Spine long, neck in line. Elbow draws up to hip height before starting.', movement:'Exhale to extend the forearm straight back, squeezing tricep at full extension. Inhale to return with control. Elbow stays glued to the side.', refine:'Watch for the elbow dropping on the return. Keep the upper arm perfectly still — only the forearm moves.' },
+  { id:3, name:'Shoulder Press', muscle:'Shoulders', description:'Press your arms overhead with full control, feeling length through the spine. Lower slowly to build strength on the way down too.', setup:'Stack wrists directly over elbows at 90°. Shoulders packed down, ribs knit together. Neutral pelvis — no arch.', movement:'Exhale to press arms overhead — lengthen without locking elbows. Inhale to lower with resistance. Move like you\'re pressing through wet sand.', refine:'If the lower back arches, widen the stance or soften the knees. Ribs should never lose contact with the breath.' },
+  { id:4, name:'Lateral Raise', muscle:'Shoulders', description:'Lift both arms out to the sides with awareness — leading with the elbow, not the wrist. Feel the outer shoulder working.', setup:'Arms long at sides, soft bend in elbow. Shoulders down and back. Think: crown reaching toward the ceiling.', movement:'Inhale to lift arms to shoulder height — lead with the elbow. Exhale to lower slowly with resistance. Pause at the bottom before repeating.', refine:'Don\'t let the shoulders hike toward the ears on the lift. If they do, drop the weight or reduce the range.' },
+  { id:5, name:'Bicep Curl', muscle:'Biceps', description:'A focused curl from the elbow — palms up, no swinging. Feel the full length on the way down.', setup:'Arms long, palms face up. Shoulders anchored. Draw navel to spine and breathe in to prepare.', movement:'Exhale to curl forearms toward shoulders. Inhale to lower through full range. No momentum — this is pure muscle.', refine:'The upper arm should be completely still. If the elbows drift forward, draw them back to the hip line.' },
+  { id:6, name:'The Hundred', muscle:'Core / Abs', description:'A classic breath and endurance exercise. Arms pump in small, sharp beats while you hold a curl-up position for 100 counts.', setup:'Lie supine. Curl chin to chest, scoop abdominals. Legs in tabletop or extended to 45°. Arms hover two inches off the mat.', movement:'Pump arms up and down with 5 short inhales then 5 short exhales. Repeat × 10 = 100 beats. Spine doesn\'t move — only the arms.', refine:'If the neck strains, lower the legs higher or place one hand behind the head. The breath drives the exercise — not the arms.' },
+  { id:7, name:'Roll Up', muscle:'Core / Abs', description:'A slow, articulated spine roll from lying flat to reaching forward over the legs — and back down with control.', setup:'Lie flat. Arms reach overhead, legs long and together. Imprint the full spine into the mat before beginning.', movement:'Inhale to nod chin and peel upper spine off the mat. Exhale to C-curve forward over legs. Inhale to begin rolling back. Exhale to lengthen down — one vertebra at a time.', refine:'Rushing the descent is the most common mistake. The abdominals control the roll down — not gravity. Fight every inch.' },
+  { id:8, name:'Single Leg Stretch', muscle:'Core / Abs', description:'Alternate legs in a controlled, flowing pattern while keeping the upper body in a sustained curl. A coordination and endurance exercise.', setup:'Curl upper body off mat, chin to chest. One knee into chest, opposite leg at 45°. Hands frame the bent knee.', movement:'Alternate legs with each exhale. Scoop deeper as you switch. Inhale for 2 switches, exhale for 2. Pelvis stays completely still.', refine:'The height of the extended leg determines the challenge. Higher = easier. Watch that the lower back doesn\'t pop off the mat.' },
+  { id:9, name:'Criss Cross', muscle:'Obliques', description:'A rotational core exercise — twisting the ribcage toward each bent knee while the other leg extends. Feel the obliques, not the neck.', setup:'Hands behind head, elbows wide. Curl upper back off mat. One knee draws in as opposite leg extends to 45°.', movement:'Exhale to rotate ribcage toward the bent knee. Inhale to center. Exhale to the other side. Pause and breathe at each end range.', refine:'Rotate from the waist — not by pulling the elbow. Students often collapse the chest. Keep both elbows wide and visible in peripheral vision.' },
+  { id:10, name:'Plank Hold', muscle:'Core / Abs', description:'A full-body isometric hold. One long diagonal line from crown to heels — breathing steadily throughout.', setup:'Hands under shoulders, body in one long diagonal. Press the floor away. Draw navel up. Inner thighs gently active.', movement:'Hold with lateral rib breathing — breathe wide into the back body. Don\'t let hips pike or sink. 20–60 seconds.', refine:'The hips are almost always too high or too low. Cue: "make your body one long plank of wood." Avoid holding the breath.' },
+  { id:11, name:'Glute Bridge', muscle:'Glutes', description:'Peel the spine off the mat one vertebra at a time, squeezing through the glutes at the top. A spinal articulation and posterior chain exercise.', setup:'Lie supine, knees bent, feet hip-width. Press feet firmly into mat. Neutral pelvis. Arms rest at sides, palms down.', movement:'Exhale to press through heels and peel hips off — tailbone first, then waist, then ribs. Squeeze at top. Exhale to roll back down with control.', refine:'Avoid pushing so high that the lower back takes over. The glutes — not the spine — do the work. Keep the ribcage heavy.' },
+  { id:12, name:'Clam Shell', muscle:'Glutes', description:'From a side-lying position, rotate the top knee open like a clamshell. Isolates the glute med and hip rotators.', setup:'Side-lie with knees stacked, feet together. Hips stacked, slight hip flexion. Lift the waist slightly off the mat.', movement:'Exhale to rotate top knee open from the hip joint. Inhale at top. Exhale to lower with control. Pelvis stays still throughout.', refine:'The pelvis rocking backward is the most common compensation. Place a hand on the hip to give students tactile feedback.' },
+  { id:13, name:'Donkey Kick', muscle:'Glutes', description:'From all fours, drive one heel toward the ceiling — squeezing the glute at the top. Keep the hips perfectly level.', setup:'All fours, hands under shoulders, knees under hips. Neutral spine. Flex the working foot before you lift.', movement:'Exhale to press heel toward ceiling, squeezing glute at the top. Inhale to lower with control. Only the leg moves — nothing else.', refine:'Imagine a glass of water on the lower back — it shouldn\'t spill. If the hip hikes, reduce the range of motion.' },
+  { id:14, name:'Fire Hydrant', muscle:'Glutes', description:'From all fours, lift the bent knee out to the side. Strengthens the hip abductors and glutes.', setup:'All fours, tabletop. Stable box — shoulders over wrists, hips over knees. Engage the center before moving.', movement:'Exhale to lift bent knee out to hip height. Lead from the hip joint, not the waist. Inhale to lower. Opposite hip stays grounded.', refine:'Students love to lean away to fake the range. Keep the weight centered and reduce height if needed. Quality over height.' },
+  { id:15, name:'Swan', muscle:'Back', description:'A prone back extension — lifting the chest off the mat using the muscles of the back. Lengthens the spine and opens the front body.', setup:'Lie face down. Hands under shoulders, elbows hugging in. Legs together, inner thighs active, tops of feet into mat.', movement:'Inhale to lengthen through the crown first. Exhale to lift the chest — extension from the back muscles, not arm push. Gaze forward. Inhale to hold. Exhale to lower with length.', refine:'Avoid pushing up with the hands. If arms straighten, the back should have done that work. Keep elbows soft and shoulders away from ears.' },
+  { id:16, name:'Cat Cow', muscle:'Back', description:'A flowing spinal mobility warm-up — arching and rounding through the full spine with the breath. Let every vertebra move.', setup:'All fours, neutral spine. Stack joints — wrists under shoulders, knees under hips. Let the belly be soft.', movement:'Inhale to drop belly, lift chest and tailbone (cow). Exhale to round spine to ceiling, tuck tail, chin to chest (cat). Move slowly — feel every segment.', refine:'Most people move only the thoracic spine. Cue the lumbar and cervical segments separately. Bigger, slower waves through the whole spine.' },
+  { id:17, name:'Swimming', muscle:'Back', description:'A prone flutter movement — alternating opposite arm and leg lifts to challenge coordination, back strength, and breath stamina.', setup:'Lie face down, arms and legs extended long. Inner thighs engaged, lower abdominals lifted. Chest and limbs slightly off mat.', movement:'Flutter opposite arm and leg alternately. Inhale for 5 beats, exhale for 5 beats. Maintain length — don\'t let the limbs slap down.', refine:'Keep the neck long — a common error is the head bobbing. Think of the crown reaching forward the entire time.' },
+  { id:18, name:'Inner Thigh Lift', muscle:'Inner Thighs', description:'From a side-lying position, lift the bottom leg using the inner thigh.', setup:'Side-lie. Top leg bent, foot resting in front of bottom knee. Bottom leg long, foot flexed. Spine long.', movement:'Exhale to lift the bottom leg — lengthening from the inner thigh. Inhale at top. Exhale to lower slowly. No momentum.', refine:'Students often lift from the hip flexor instead. Cue: "think of the inner thigh doing all the work — like squeezing air out." Slow it way down.' },
+  { id:19, name:'Teaser', muscle:'Core / Abs', description:'The hallmark Pilates challenge — peeling the spine into a V-shape as the legs lift simultaneously.', setup:'Lie supine, arms overhead, legs in tabletop or long. Imprint the spine. Breathe in fully to prepare.', movement:'Exhale to peel up through a C-curve as legs simultaneously lift — meet at a 45° V-shape. Arms reach long. Inhale to hold. Exhale to lower in reverse — one bone at a time.', refine:'The most common failure is popping up all at once. Cue: "peel slowly — I want to see every vertebra." The descent is where the real work lives.' },
+  { id:20, name:'Squat to Shoulder Press', muscle:'Combo', description:'A two-phase power move — lower into a squat with control, then drive through the legs and press the arms overhead in one fluid motion.', setup:'Feet hip-to-shoulder width, toes slightly turned out. Weights at shoulder height, elbows at 90°. Chest lifted, powerhouse engaged.', movement:'Inhale to sit back and down into the squat — knees track over toes. Exhale to drive through the legs and press arms overhead simultaneously.', refine:'The press and the stand happen together — not sequentially. Cue: "the floor pushes you up and the arms follow." Watch for knees caving in.' },
+  { id:21, name:'Goal Post Arms', muscle:'Shoulders', description:'Arms open to a goal post shape — elbows at 90°, shoulders at shoulder height. A shoulder and upper back burner.', setup:'Stand tall or sit upright. Lift arms to shoulder height, elbows bent to 90°. Shoulders packed down, ribs closed.', movement:'Hold the goal post and either: pulse up (external rotation), squeeze elbows toward each other, or press overhead. Exhale on every effort.', refine:'The moment the shoulders rise, the exercise moves out of the target muscles. Cue: "melt the shoulders down every single rep."' },
+];
+
+let moves   = JSON.parse(localStorage.getItem(MOVES_KEY)   || 'null') || [...DEFAULT_MOVES];
+let classes = JSON.parse(localStorage.getItem(CLASSES_KEY) || 'null') || [];
+let nextMoveId  = Math.max(...moves.map(m => m.id), 0) + 1;
+let nextClassId = Math.max(...classes.map(c => c.id), 0) + 1;
+let editingMoveId  = null;
+let editingClassId = null;
+let studentGroup   = 'All';
+let instructorGroup = 'All';
+
+function saveMovesData()   { localStorage.setItem(MOVES_KEY,   JSON.stringify(moves)); }
+function saveClassesData() { localStorage.setItem(CLASSES_KEY, JSON.stringify(classes)); }
+
+// ── PASSWORD LOCK ──
+const INSTRUCTOR_PW = 'honey';
+let instructorUnlocked = sessionStorage.getItem('bp_unlocked') === '1';
+
+function checkPassword() {
+  const val = document.getElementById('lock-password').value;
+  if (val === INSTRUCTOR_PW) {
+    instructorUnlocked = true;
+    sessionStorage.setItem('bp_unlocked', '1');
+    showInstructorContent();
+    renderMoves('instructor');
+  } else {
+    const err = document.getElementById('lock-error');
+    err.textContent = 'Incorrect password. Try again.';
+    document.getElementById('lock-password').value = '';
+    document.getElementById('lock-password').focus();
+    setTimeout(() => { err.textContent = ''; }, 3000);
+  }
+}
+
+function showInstructorContent() {
+  document.getElementById('instructor-lock').style.display = 'none';
+  document.getElementById('instructor-content').style.display = 'block';
+}
+
+function togglePasswordVisibility() {
+  const input = document.getElementById('lock-password');
+  const eye   = document.getElementById('lock-eye');
+  if (input.type === 'password') { input.type = 'text'; eye.textContent = '🙈'; }
+  else { input.type = 'password'; eye.textContent = '👁'; }
+}
+
+// ── TAB SWITCHING ──
+function switchTab(tab) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + tab).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => {
+    if (t.textContent.toLowerCase() === tab) t.classList.add('active');
+  });
+  if (tab === 'student')    renderMoves('student');
+  if (tab === 'instructor') {
+    if (instructorUnlocked) { showInstructorContent(); renderMoves('instructor'); }
+    else {
+      document.getElementById('instructor-lock').style.display = 'flex';
+      document.getElementById('instructor-content').style.display = 'none';
+      setTimeout(() => document.getElementById('lock-password').focus(), 100);
+    }
+  }
+  if (tab === 'class') renderClasses();
+}
+
+// ── MOVES RENDERING ──
+function getMuscleGroups() {
+  return ['All', ...[...new Set(moves.map(m => m.muscle).filter(Boolean))].sort()];
+}
+
+function renderMoves(mode) {
+  const searchId = mode + '-search';
+  const pillsId  = mode + '-pills';
+  const gridId   = mode + '-grid';
+  const countId  = mode + '-count';
+  const activeGroup = mode === 'student' ? studentGroup : instructorGroup;
+
+  const q = (document.getElementById(searchId)?.value || '').toLowerCase();
+  const filtered = moves.filter(m => {
+    const matchGroup = activeGroup === 'All' || m.muscle === activeGroup;
+    const matchQ = !q || m.name.toLowerCase().includes(q) ||
+      (m.muscle||'').toLowerCase().includes(q) ||
+      (m.description||'').toLowerCase().includes(q) ||
+      (m.setup||'').toLowerCase().includes(q) ||
+      (m.movement||'').toLowerCase().includes(q);
+    return matchGroup && matchQ;
+  });
+
+  document.getElementById(pillsId).innerHTML = getMuscleGroups().map(g =>
+    `<button class="pill ${g === activeGroup ? 'active' : ''}" onclick="setGroup('${mode}',${JSON.stringify(g)})">${g}</button>`
+  ).join('');
+
+  document.getElementById(countId).textContent =
+    `${filtered.length} move${filtered.length !== 1 ? 's' : ''}${activeGroup !== 'All' ? ' · ' + activeGroup : ''}`;
+
+  const grid = document.getElementById(gridId);
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="empty-state"><div class="empty-icon">◎</div><p>No moves found.</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((m, i) => {
+    const body = mode === 'instructor'
+      ? `<div class="teacher-cues">
+          ${m.setup    ? `<div class="cue-row"><div class="cue-dot setup"></div><div class="cue-inner"><div class="cue-label setup">Setup</div><div class="cue-text">${m.setup}</div></div></div>` : ''}
+          ${m.movement ? `<div class="cue-row"><div class="cue-dot movement"></div><div class="cue-inner"><div class="cue-label movement">Movement</div><div class="cue-text">${m.movement}</div></div></div>` : ''}
+          ${m.refine   ? `<div class="cue-row"><div class="cue-dot refine"></div><div class="cue-inner"><div class="cue-label refine">Refine</div><div class="cue-text">${m.refine}</div></div></div>` : ''}
+        </div>`
+      : `<div class="move-card-description">${m.description || ''}</div>`;
+
+    const actions = mode === 'instructor'
+      ? `<div class="card-edit-actions">
+          <button class="cedit-btn" onclick="openMoveModal(${m.id})" title="Edit">✎</button>
+          <button class="cedit-btn del" onclick="deleteMove(${m.id})" title="Delete">✕</button>
+        </div>` : '';
+
+    return `<div class="move-card" style="animation-delay:${i*0.025}s">
+      ${actions}
+      <div class="move-card-muscle">${m.muscle || '—'}</div>
+      <div class="move-card-name">${m.name}</div>
+      ${body}
+    </div>`;
+  }).join('');
+}
+
+function setGroup(mode, g) {
+  if (mode === 'student') studentGroup = g;
+  else instructorGroup = g;
+  renderMoves(mode);
+}
+
+// ── MOVE MODAL ──
+function openMoveModal(id = null) {
+  editingMoveId = id;
+  const move = id ? moves.find(m => m.id === id) : null;
+  document.getElementById('move-modal-title').textContent = move ? 'Edit Move' : 'Add Move';
+  document.getElementById('f-name').value        = move?.name        || '';
+  document.getElementById('f-muscle').value      = move?.muscle      || '';
+  document.getElementById('f-description').value = move?.description || '';
+  document.getElementById('f-setup').value       = move?.setup       || '';
+  document.getElementById('f-movement').value    = move?.movement    || '';
+  document.getElementById('f-refine').value      = move?.refine      || '';
+  document.getElementById('move-modal').classList.add('open');
+  setTimeout(() => document.getElementById('f-name').focus(), 80);
+}
+
+function closeMoveModal() {
+  document.getElementById('move-modal').classList.remove('open');
+  editingMoveId = null;
+}
+
+function saveMove() {
+  const name = document.getElementById('f-name').value.trim();
+  if (!name) { alert('Please enter a move name.'); return; }
+  const data = {
+    name,
+    muscle:      document.getElementById('f-muscle').value,
+    description: document.getElementById('f-description').value.trim(),
+    setup:       document.getElementById('f-setup').value.trim(),
+    movement:    document.getElementById('f-movement').value.trim(),
+    refine:      document.getElementById('f-refine').value.trim(),
+  };
+  if (editingMoveId) {
+    moves = moves.map(m => m.id === editingMoveId ? { ...m, ...data } : m);
+  } else {
+    moves.push({ id: nextMoveId++, ...data });
+  }
+  saveMovesData(); closeMoveModal(); renderMoves('instructor');
+}
+
+function deleteMove(id) {
+  if (!confirm('Remove this move?')) return;
+  moves = moves.filter(m => m.id !== id);
+  saveMovesData(); renderMoves('instructor');
+}
+
+// ── CLASS LOG ──
+function renderClasses() {
+  const list = document.getElementById('class-list');
+  if (!classes.length) {
+    list.innerHTML = `<div class="empty-state" style="padding:4rem 0;"><div class="empty-icon">📋</div><p>No classes yet. Add your first one!</p></div>`;
+    return;
+  }
+
+  const sorted = [...classes].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+  list.innerHTML = sorted.map((c, i) => {
+    const dateStr = c.date ? new Date(c.date + 'T12:00:00').toLocaleDateString('en-US', { weekday:'short', month:'long', day:'numeric', year:'numeric' }) : '—';
+    const spotify = c.spotify
+      ? `<a class="class-spotify" href="${c.spotify}" target="_blank" rel="noopener"><span class="spot-icon">♫</span> Playlist</a>`
+      : '';
+
+    return `<div class="class-entry" style="animation-delay:${i*0.04}s">
+      <div class="class-entry-header" onclick="toggleClass('ce-${c.id}')">
+        <div class="class-entry-meta">
+          <div class="class-date">${dateStr}</div>
+          <div class="class-name">${c.name || 'Untitled Class'}</div>
+          <div class="class-meta-row">${spotify}</div>
+        </div>
+        <button class="class-toggle-btn" onclick="toggleClass('ce-${c.id}'); event.stopPropagation()">▾</button>
+      </div>
+      <div class="class-entry-body" id="ce-${c.id}">
+        ${c.choreo ? `<div class="choreo-label">Choreography</div><div class="choreo-notes">${c.choreo}</div>` : ''}
+        <div class="class-entry-actions">
+          <button class="entry-action-btn" onclick="openClassModal(${c.id})">Edit</button>
+          <button class="entry-action-btn danger" onclick="deleteClass(${c.id})">Delete</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleClass(id) {
+  const body = document.getElementById(id);
+  if (body) body.classList.toggle('open');
+}
+
+function openClassModal(id = null) {
+  editingClassId = id;
+  const cls = id ? classes.find(c => c.id === id) : null;
+  document.getElementById('class-modal-title').textContent = cls ? 'Edit Class' : 'Add Class';
+  document.getElementById('c-date').value    = cls?.date    || '';
+  document.getElementById('c-name').value    = cls?.name    || '';
+  document.getElementById('c-spotify').value = cls?.spotify || '';
+  document.getElementById('c-choreo').value  = cls?.choreo  || '';
+  document.getElementById('class-modal').classList.add('open');
+  setTimeout(() => document.getElementById('c-date').focus(), 80);
+}
+
+function closeClassModal() {
+  document.getElementById('class-modal').classList.remove('open');
+  editingClassId = null;
+}
+
+function saveClass() {
+  const data = {
+    date:    document.getElementById('c-date').value,
+    name:    document.getElementById('c-name').value,
+    spotify: document.getElementById('c-spotify').value.trim(),
+    choreo:  document.getElementById('c-choreo').value.trim(),
+  };
+  if (!data.date && !data.name) { alert('Please enter at least a date or class name.'); return; }
+  if (editingClassId) {
+    classes = classes.map(c => c.id === editingClassId ? { ...c, ...data } : c);
+  } else {
+    classes.push({ id: nextClassId++, ...data });
+  }
+  saveClassesData(); closeClassModal(); renderClasses();
+}
+
+function deleteClass(id) {
+  if (!confirm('Delete this class entry?')) return;
+  classes = classes.filter(c => c.id !== id);
+  saveClassesData(); renderClasses();
+}
+
+function handleModalClick(e, id) {
+  if (e.target === document.getElementById(id)) {
+    if (id === 'move-modal')  closeMoveModal();
+    if (id === 'class-modal') closeClassModal();
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeMoveModal(); closeClassModal(); }
+});
+
+// ── INIT ──
+renderMoves('student');
+</script>
+</body>
+</html>
